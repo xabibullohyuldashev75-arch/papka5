@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZORVO — Sport Krossovkalari va Kiyimlari Do'koni</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Yuqori aksiya paneli -->
+  <div class="promo-bar" id="promoBar">
+    <button class="promo-btn" id="prevPromo" aria-label="Oldingi aksiya">&lsaquo;</button>
+    <p class="promo-text" id="promoText">1 500 000 so'mdan yuqori buyurtmalarga yetkazib berish BEPUL</p>
+    <button class="promo-btn" id="nextPromo" aria-label="Keyingi aksiya">&rsaquo;</button>
+  </div>
+
+  <!-- Asosiy navigatsiya -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" id="logoReset">ZORVO<span>®</span></a>
+
+      <nav class="nav" aria-label="Asosiy menyu">
+        <button class="nav-link active" data-category="all">Barchasi</button>
+        <button class="nav-link" data-category="Krossovkalar">Krossovkalar</button>
+        <button class="nav-link" data-category="Kiyimlar">Kiyimlar</button>
+        <button class="nav-link" data-category="Aksessuarlar">Aksessuarlar</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="openSearchBtn" aria-label="Qidiruv">Qidiruv</button>
+        <button class="icon-btn" id="openFavBtn" aria-label="Sevimlilar">
+          Sevimlilar (<span id="favCount">0</span>)
+        </button>
+        <button class="icon-btn cart-btn" id="openCartBtn" aria-label="Savatcha">
+          Savatcha (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero banner -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge">Yangi kolleksiya • 2026</span>
+        <h1>Har qadamda tezlik va qulaylik.</h1>
+        <p>Yugurish, zal mashg'ulotlari va kundalik uslub uchun yaratilgan 50+ sport mahsuloti. Barcha narxlar so'mda (UZS).</p>
+        <div class="hero-cta">
+          <a href="#catalog" class="btn btn-primary" id="heroShopBtn">Katalogga o'tish</a>
+          <button class="btn btn-secondary" id="heroFeaturedBtn">Xitlarni ko'rish</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img
+          src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=80"
+          alt="ZORVO sport krossovkasi"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Katalog va filtrlar -->
+  <main class="container catalog-section" id="catalog">
+    <div class="catalog-header">
+      <div>
+        <h2 id="catalogTitle">Barcha mahsulotlar</h2>
+        <p class="muted" id="catalogSubtitle">Mahsulotlar yuklanmoqda...</p>
+      </div>
+
+      <div class="controls">
+        <input
+          type="search"
+          id="quickFilterInput"
+          class="input"
+          placeholder="Nomi bo'yicha filtrlash..."
+          aria-label="Nomi bo'yicha filtrlash"
+        />
+        <select id="sortSelect" class="select" aria-label="Saralash">
+          <option value="default">Saralash: Standart</option>
+          <option value="price-asc">Narx: Arzonidan qimmatiga</option>
+          <option value="price-desc">Narx: Qimmatidan arzoniga</option>
+          <option value="name-asc">Nomi: A – Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <!-- Ko'p beriladigan savollar (FAQ) -->
+  <section class="container faq-section">
+    <h2>Ko'p beriladigan savollar</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Yetkazib berish qancha vaqt oladi?</summary>
+        <p>Toshkent shahri bo'ylab 24 soat ichida, viloyatlarga esa 2–4 ish kunida yetkazib beriladi.</p>
+      </details>
+      <details class="faq-item">
+        <summary>O'lcham to'g'ri kelmasa almashtirish mumkinmi?</summary>
+        <p>Ha, mahsulot asl holatida va yorlig'i buzilmagan holda 14 kun ichida o'lchamini almashtirish yoki qaytarish mumkin.</p>
+      </details>
+      <details class="faq-item">
+        <summary>To'lov usullari qanday?</summary>
+        <p>Demo buyurtma rasmiylashtirish oynasi orqali naqd, karta yoki onlayn to'lov usulini tanlashingiz mumkin.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ZORVO®</strong>
+        <p class="muted">Sport krossovkalari, kiyimlar va aksessuarlar.</p>
+      </div>
+      <p class="muted">&copy; 2026 ZORVO Sport. Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <!-- Qidiruv modali -->
+  <div class="modal-backdrop hidden" id="searchModal">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3>Katalog bo'ylab qidiruv</h3>
+        <button class="close-btn" data-close="searchModal">&times;</button>
+      </div>
+      <input
+        type="search"
+        id="searchModalInput"
+        class="input input-lg"
+        placeholder="Masalan: Air, Runner, Hoodie, Ryukzak..."
+      />
+      <p class="muted search-meta" id="searchMeta"></p>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Mahsulot tafsilotlari modali -->
+  <div class="modal-backdrop hidden" id="productModal">
+    <div class="modal-card modal-product" id="productModalContent"></div>
+  </div>
+
+  <!-- Savatcha / Sevimlilar / Checkout drawer -->
+  <aside class="drawer-backdrop hidden" id="drawerBackdrop">
+    <div class="drawer" id="drawerPanel">
+      <div class="modal-head">
+        <h3 id="drawerTitle">Savatcha</h3>
+        <button class="close-btn" id="closeDrawerBtn">&times;</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-footer" id="drawerFooter"></div>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
